@@ -50,8 +50,7 @@ const { state, saveCreds } = await useMultiFileAuthState('auth_info')
 const sock = makeWASocket({
     auth: state,
     printQRInTerminal: false,
-    // banner bisa dimatikan
-    // showBanner: false,
+
 })
 
 sock.ev.on('creds.update', saveCreds)
@@ -105,9 +104,7 @@ Payload lengkap (list, template, carousel) tersedia pada folder examples/richmes
 
 ---
 
-Banner Console
-
-Saat makeWASocket pertama kali dipanggil, banner ringkas akan tampil di console:
+Banner Console :
 
 ```
 ╭──────────────────────────────────────────────────────────────╮
@@ -116,9 +113,8 @@ Saat makeWASocket pertama kali dipanggil, banner ringkas akan tampil di console:
 │                                                              │
 │  ❏ Features   : RichMessage · CustomPairing · Extended Mods  │
 │  ❏ Developer  : Alexionvonss              │
-│  ❏ Channel    : @ThePublicInformationMe
-                   │
-│  ❏ Status     : Ready                                        │
+│  ❏ Channel    : @ThePublicInformationMe │
+│  ❏ Status     : Ready                        │
 ╰──────────────────────────────────────────────────────────────╯
 ```
 
