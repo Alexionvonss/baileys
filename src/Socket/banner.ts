@@ -1,7 +1,4 @@
 
-import chalk from 'chalk'
-
-
 const ASCII_LOGO = `
  █████╗ ██╗     ███████╗██╗  ██╗███╗   ██╗███████╗ █████╗
 ██╔══██╗██║     ██╔════╝╚██╗██╔╝████╗  ██║╚════██║██╔══██╗
@@ -9,27 +6,27 @@ const ASCII_LOGO = `
 ██╔══██║██║     ██╔══╝   ██╔██╗ ██║╚██╗██║   ██╔╝ ██╔══██║
 ██║  ██║███████╗███████╗██╔╝ ██╗██║ ╚████║   ██║  ██║  ██║
 ╚═╝  ╚═╝╚══════╝╚══════╝╚═╝  ╚═╝╚═╝  ╚═══╝   ╚═╝  ╚═╝  ╚═╝
-                  ALEXIONVONS - BAILEYS
+                    ALEXIONVONS BAILEYS
 `
-
 
 let shown = false
 
-export const showBanner = () => {
-    try {
-        if (shown) return
-        shown = true
+const red = (text: string) => `\x1b[31m${text}\x1b[0m`
+const white = (text: string) => `\x1b[97m${text}\x1b[0m`
+const gray = (text: string) => `\x1b[90m${text}\x1b[0m`
+const green = (text: string) => `\x1b[32m${text}\x1b[0m`
 
-        console.log(chalk.hex('#E53935')(ASCII_LOGO))
-        console.log(chalk.white.bold('  Alexionvonss / Baileys V1.00.00'))
-        console.log(chalk.gray('  Lightweight WhatsApp Web API — modded & maintained by Alexionvonss'))
-        console.log('')
-        console.log(chalk.red('  ❯ ❏ Features   : ') + chalk.white('RichMessage · CustomPairing · Extended Mods'))
-        console.log(chalk.red('  ❯ ❏ Developer  : ') + chalk.white('@Alexionvonss'))
-        console.log(chalk.red('  ❯ ❏ Channel    : ') + chalk.white('@ThePublicInformationMe'))
-        console.log(chalk.red('  ❯ ❏ Status     : ') + chalk.green('Ready'))
-        console.log('')
-    } catch (error) {
-        // Banner tidak boleh mengganggu proses utama
-    }
+export const showBanner = () => {
+    if (shown) return
+    shown = true
+
+    console.log(red(ASCII_LOGO))
+    console.log(white('  Alexionvonss / Baileys V1.00.00'))
+    console.log(gray('  Lightweight WhatsApp Web API — modded & maintained by Alexionvonss'))
+    console.log('')
+    console.log(red('  ❯ ❏ Features   : ') + white('RichMessage · CustomPairing · Extended Mods'))
+    console.log(red('  ❯ ❏ Developer  : ') + white('@Alexionvonss'))
+    console.log(red('  ❯ ❏ Channel    : ') + white('@ThePublicInformationMe'))
+    console.log(red('  ❯ ❏ Status     : ') + green('Ready'))
+    console.log('')
 }
