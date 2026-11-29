@@ -272566,10 +272566,10 @@ var ASCII_LOGO = `
                          A L E X N Z A
 `;
 var shown = false;
-var red = (text) => `\\x1b[31m\${text}\\x1b[0m`;
-var white = (text) => `\\x1b[97m\${text}\\x1b[0m`;
-var gray = (text) => `\\x1b[90m\${text}\\x1b[0m`;
-var green = (text) => `\\x1b[32m\${text}\\x1b[0m`;
+var red = (text) => `\x1B[31m${text}\x1B[0m`;
+var white = (text) => `\x1B[97m${text}\x1B[0m`;
+var gray = (text) => `\x1B[90m${text}\x1B[0m`;
+var green = (text) => `\x1B[32m${text}\x1B[0m`;
 var showBanner = () => {
   if (shown)
     return;

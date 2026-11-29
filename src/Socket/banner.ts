@@ -11,10 +11,10 @@ const ASCII_LOGO = `
 
 let shown = false
 
-const red = (text: string) => `\\x1b[31m\${text}\\x1b[0m`
-const white = (text: string) => `\\x1b[97m\${text}\\x1b[0m`
-const gray = (text: string) => `\\x1b[90m\${text}\\x1b[0m`
-const green = (text: string) => `\\x1b[32m\${text}\\x1b[0m`
+const red = (text: string) => `\x1b[31m${text}\x1b[0m`
+const white = (text: string) => `\x1b[97m${text}\x1b[0m`
+const gray = (text: string) => `\x1b[90m${text}\x1b[0m`
+const green = (text: string) => `\x1b[32m${text}\x1b[0m`
 
 export const showBanner = () => {
     if (shown) return
