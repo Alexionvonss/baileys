@@ -1,2 +1,2 @@
-export declare const showBanner: (config?: any) => void;
+export declare const showBanner: () => void;
 //# sourceMappingURL=banner.d.ts.map

@@ -1,4 +1,3 @@
-import './Utils/long-safe.js'
 import makeWASocket from './Socket/index.js'
 import { showBanner } from './Socket/banner.js'
 

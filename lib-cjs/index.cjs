@@ -7416,12 +7416,12 @@ var init_decoder = __esm({
           this.palette = new Array(len);
           for (let i2 = 0; i2 < len; i2++) {
             const blue = this.buffer.readUInt8(this.pos++);
-            const green = this.buffer.readUInt8(this.pos++);
-            const red = this.buffer.readUInt8(this.pos++);
+            const green2 = this.buffer.readUInt8(this.pos++);
+            const red2 = this.buffer.readUInt8(this.pos++);
             const quad = this.buffer.readUInt8(this.pos++);
             this.palette[i2] = {
-              red,
-              green,
+              red: red2,
+              green: green2,
               blue,
               quad
             };
@@ -7567,10 +7567,10 @@ var init_decoder = __esm({
         this.scanImage(padding, this.width, (x3, line) => {
           const loc = line * this.width * 4 + x3 * 4;
           const blue = this.buffer.readUInt8(this.pos++);
-          const green = this.buffer.readUInt8(this.pos++);
-          const red = this.buffer.readUInt8(this.pos++);
-          this.data[loc + this.locRed] = red;
-          this.data[loc + this.locGreen] = green;
+          const green2 = this.buffer.readUInt8(this.pos++);
+          const red2 = this.buffer.readUInt8(this.pos++);
+          this.data[loc + this.locRed] = red2;
+          this.data[loc + this.locGreen] = green2;
           this.data[loc + this.locBlue] = blue;
           this.data[loc + this.locAlpha] = 0;
         });
@@ -7601,15 +7601,15 @@ var init_decoder = __esm({
       }
       setPixelData(location, rgbIndex) {
         var _a3;
-        const { blue, green, red } = (_a3 = this.palette[rgbIndex]) !== null && _a3 !== void 0 ? _a3 : {
+        const { blue, green: green2, red: red2 } = (_a3 = this.palette[rgbIndex]) !== null && _a3 !== void 0 ? _a3 : {
           blue: 255,
           green: 255,
           red: 255
         };
         this.data[location + this.locAlpha] = 0;
         this.data[location + this.locBlue] = blue;
-        this.data[location + this.locGreen] = green;
-        this.data[location + this.locRed] = red;
+        this.data[location + this.locGreen] = green2;
+        this.data[location + this.locRed] = red2;
       }
     };
   }
@@ -7624,14 +7624,14 @@ function createColor(color) {
 }
 function createPaletteLookup(palette2) {
   const cache = /* @__PURE__ */ new Map();
-  return (red, green, blue) => {
-    const key = red << 16 | green << 8 | blue;
+  return (red2, green2, blue) => {
+    const key = red2 << 16 | green2 << 8 | blue;
     let index = cache.get(key);
     if (index === void 0) {
       let nearest = Infinity;
       index = 0;
       for (let i2 = 0; i2 < palette2.length && nearest > 0; i2++) {
-        const distance3 = (palette2[i2].red - red) ** 2 + (palette2[i2].green - green) ** 2 + (palette2[i2].blue - blue) ** 2;
+        const distance3 = (palette2[i2].red - red2) ** 2 + (palette2[i2].green - green2) ** 2 + (palette2[i2].blue - blue) ** 2;
         if (distance3 < nearest) {
           nearest = distance3;
           index = i2;
@@ -7752,7 +7752,7 @@ var init_encoder = __esm({
         } else {
           this.writeUInt32LE(16777215);
           this.writeUInt32LE(0);
-          getIndex = (red, green, blue) => red * 0.2126 + green * 0.7152 + blue * 0.0722 > 127 ? 0 : 1;
+          getIndex = (red2, green2, blue) => red2 * 0.2126 + green2 * 0.7152 + blue * 0.0722 > 127 ? 0 : 1;
         }
         this.pos += 1;
         let lineArr = [];
@@ -8973,14 +8973,14 @@ var init_esm2 = __esm({
 // node_modules/@jimp/js-bmp/dist/esm/index.js
 function encode2(image2, options = {}) {
   scan({ bitmap: image2 }, 0, 0, image2.width, image2.height, function(_, __, index) {
-    const red = image2.data[index + 0];
-    const green = image2.data[index + 1];
+    const red2 = image2.data[index + 0];
+    const green2 = image2.data[index + 1];
     const blue = image2.data[index + 2];
     const alpha = image2.data[index + 3];
     image2.data[index + 0] = alpha;
     image2.data[index + 1] = blue;
-    image2.data[index + 2] = green;
-    image2.data[index + 3] = red;
+    image2.data[index + 2] = green2;
+    image2.data[index + 3] = red2;
   });
   return encode({ ...image2, ...options }).data;
 }
@@ -8988,10 +8988,10 @@ function decode2(data, options) {
   const result = decode(data, options);
   scan({ bitmap: result }, 0, 0, result.width, result.height, function(_, __, index) {
     const blue = result.data[index + 1];
-    const green = result.data[index + 2];
-    const red = result.data[index + 3];
-    result.data[index + 0] = red;
-    result.data[index + 1] = green;
+    const green2 = result.data[index + 2];
+    const red2 = result.data[index + 3];
+    result.data[index + 0] = red2;
+    result.data[index + 1] = green2;
     result.data[index + 2] = blue;
     result.data[index + 3] = 255;
   });
@@ -10415,8 +10415,8 @@ var require_image_q = __commonJS({
       }
       _colordifferenceCh(x22, y22, alphas) {
         const black = x22 - y22;
-        const white = black + alphas;
-        return black * black + white * white;
+        const white2 = black + alphas;
+        return black * black + white2 * white2;
       }
       _setDefaults() {
       }
@@ -10467,10 +10467,10 @@ var require_image_q = __commonJS({
         point._loadQuadruplet();
         return point;
       }
-      static createByRGBA(red, green, blue, alpha) {
+      static createByRGBA(red2, green2, blue, alpha) {
         const point = new Point2();
-        point.r = red | 0;
-        point.g = green | 0;
+        point.r = red2 | 0;
+        point.g = green2 | 0;
         point.b = blue | 0;
         point.a = alpha | 0;
         point._loadUINT32();
@@ -11793,17 +11793,17 @@ var require_image_q = __commonJS({
         const wholeBlue = _WuQuant2._volume(first, this._momentsBlue);
         const wholeAlpha = _WuQuant2._volume(first, this._momentsAlpha);
         const wholeWeight = _WuQuant2._volume(first, this._weights);
-        const red = this._maximize(first, _WuQuant2._red, first.redMinimum + 1, first.redMaximum, wholeRed, wholeGreen, wholeBlue, wholeAlpha, wholeWeight);
-        const green = this._maximize(first, _WuQuant2._green, first.greenMinimum + 1, first.greenMaximum, wholeRed, wholeGreen, wholeBlue, wholeAlpha, wholeWeight);
+        const red2 = this._maximize(first, _WuQuant2._red, first.redMinimum + 1, first.redMaximum, wholeRed, wholeGreen, wholeBlue, wholeAlpha, wholeWeight);
+        const green2 = this._maximize(first, _WuQuant2._green, first.greenMinimum + 1, first.greenMaximum, wholeRed, wholeGreen, wholeBlue, wholeAlpha, wholeWeight);
         const blue = this._maximize(first, _WuQuant2._blue, first.blueMinimum + 1, first.blueMaximum, wholeRed, wholeGreen, wholeBlue, wholeAlpha, wholeWeight);
         const alpha = this._maximize(first, _WuQuant2._alpha, first.alphaMinimum + 1, first.alphaMaximum, wholeRed, wholeGreen, wholeBlue, wholeAlpha, wholeWeight);
-        if (alpha.max >= red.max && alpha.max >= green.max && alpha.max >= blue.max) {
+        if (alpha.max >= red2.max && alpha.max >= green2.max && alpha.max >= blue.max) {
           direction = _WuQuant2._alpha;
           if (alpha.position < 0)
             return false;
-        } else if (red.max >= alpha.max && red.max >= green.max && red.max >= blue.max) {
+        } else if (red2.max >= alpha.max && red2.max >= green2.max && red2.max >= blue.max) {
           direction = _WuQuant2._red;
-        } else if (green.max >= alpha.max && green.max >= red.max && green.max >= blue.max) {
+        } else if (green2.max >= alpha.max && green2.max >= red2.max && green2.max >= blue.max) {
           direction = _WuQuant2._green;
         } else {
           direction = _WuQuant2._blue;
@@ -11814,13 +11814,13 @@ var require_image_q = __commonJS({
         second.alphaMaximum = first.alphaMaximum;
         switch (direction) {
           case _WuQuant2._red:
-            second.redMinimum = first.redMaximum = red.position;
+            second.redMinimum = first.redMaximum = red2.position;
             second.greenMinimum = first.greenMinimum;
             second.blueMinimum = first.blueMinimum;
             second.alphaMinimum = first.alphaMinimum;
             break;
           case _WuQuant2._green:
-            second.greenMinimum = first.greenMaximum = green.position;
+            second.greenMinimum = first.greenMaximum = green2.position;
             second.redMinimum = first.redMinimum;
             second.blueMinimum = first.blueMinimum;
             second.alphaMinimum = first.alphaMinimum;
@@ -16793,32 +16793,32 @@ var require_bitpacker = __commonJS({
         bgColor.blue = maxValue;
       }
       function getRGBA() {
-        let red;
-        let green;
+        let red2;
+        let green2;
         let blue;
         let alpha = maxValue;
         switch (options.inputColorType) {
           case constants3.COLORTYPE_COLOR_ALPHA:
             alpha = data[inIndex + 3];
-            red = data[inIndex];
-            green = data[inIndex + 1];
+            red2 = data[inIndex];
+            green2 = data[inIndex + 1];
             blue = data[inIndex + 2];
             break;
           case constants3.COLORTYPE_COLOR:
-            red = data[inIndex];
-            green = data[inIndex + 1];
+            red2 = data[inIndex];
+            green2 = data[inIndex + 1];
             blue = data[inIndex + 2];
             break;
           case constants3.COLORTYPE_ALPHA:
             alpha = data[inIndex + 1];
-            red = data[inIndex];
-            green = red;
-            blue = red;
+            red2 = data[inIndex];
+            green2 = red2;
+            blue = red2;
             break;
           case constants3.COLORTYPE_GRAYSCALE:
-            red = data[inIndex];
-            green = red;
-            blue = red;
+            red2 = data[inIndex];
+            green2 = red2;
+            blue = red2;
             break;
           default:
             throw new Error(
@@ -16828,12 +16828,12 @@ var require_bitpacker = __commonJS({
         if (options.inputHasAlpha) {
           if (!outHasAlpha) {
             alpha /= maxValue;
-            red = Math.min(
-              Math.max(Math.round((1 - alpha) * bgColor.red + alpha * red), 0),
+            red2 = Math.min(
+              Math.max(Math.round((1 - alpha) * bgColor.red + alpha * red2), 0),
               maxValue
             );
-            green = Math.min(
-              Math.max(Math.round((1 - alpha) * bgColor.green + alpha * green), 0),
+            green2 = Math.min(
+              Math.max(Math.round((1 - alpha) * bgColor.green + alpha * green2), 0),
               maxValue
             );
             blue = Math.min(
@@ -16842,7 +16842,7 @@ var require_bitpacker = __commonJS({
             );
           }
         }
-        return { red, green, blue, alpha };
+        return { red: red2, green: green2, blue, alpha };
       }
       for (let y2 = 0; y2 < height; y2++) {
         for (let x3 = 0; x3 < width; x3++) {
@@ -46582,8 +46582,8 @@ var init_esm10 = __esm({
         const rad1 = r2 + 1;
         const mulSum = mulTable[r2];
         const shgSum = shgTable[r2];
-        const red = [];
-        const green = [];
+        const red2 = [];
+        const green2 = [];
         const blue = [];
         const alpha = [];
         const vmin = [];
@@ -46605,8 +46605,8 @@ var init_esm10 = __esm({
               asum += image2.bitmap.data[p2];
             }
             for (x3 = 0; x3 < image2.bitmap.width; x3++) {
-              red[yi] = rsum;
-              green[yi] = gsum;
+              red2[yi] = rsum;
+              green2[yi] = gsum;
               blue[yi] = bsum;
               alpha[yi] = asum;
               if (y2 === 0) {
@@ -46625,14 +46625,14 @@ var init_esm10 = __esm({
           }
           for (x3 = 0; x3 < image2.bitmap.width; x3++) {
             yp = x3;
-            rsum = red[yp] * rad1;
-            gsum = green[yp] * rad1;
+            rsum = red2[yp] * rad1;
+            gsum = green2[yp] * rad1;
             bsum = blue[yp] * rad1;
             asum = alpha[yp] * rad1;
             for (i2 = 1; i2 <= r2; i2++) {
               yp += i2 > hm ? 0 : image2.bitmap.width;
-              rsum += red[yp];
-              gsum += green[yp];
+              rsum += red2[yp];
+              gsum += green2[yp];
               bsum += blue[yp];
               asum += alpha[yp];
             }
@@ -46648,8 +46648,8 @@ var init_esm10 = __esm({
               }
               p1 = x3 + vmin[y2];
               p22 = x3 + vmax[y2];
-              rsum += red[p1] - red[p22];
-              gsum += green[p1] - green[p22];
+              rsum += red2[p1] - red2[p22];
+              gsum += green2[p1] - green2[p22];
               bsum += blue[p1] - blue[p22];
               asum += alpha[p1] - alpha[p22];
               yi += image2.bitmap.width << 2;
@@ -46693,8 +46693,8 @@ var init_esm10 = __esm({
         }
         for (let y2 = 0; y2 < image2.bitmap.height; y2++) {
           for (let x3 = 0; x3 < image2.bitmap.width; x3++) {
-            let red = 0;
-            let green = 0;
+            let red2 = 0;
+            let green2 = 0;
             let blue = 0;
             let alpha = 0;
             let wsum = 0;
@@ -46704,15 +46704,15 @@ var init_esm10 = __esm({
                 const y1 = Math.min(image2.bitmap.height - 1, Math.max(0, iy + y2 - rs));
                 const weight = weights[iy][ix];
                 const idx2 = y1 * image2.bitmap.width + x1 << 2;
-                red += image2.bitmap.data[idx2] * weight;
-                green += image2.bitmap.data[idx2 + 1] * weight;
+                red2 += image2.bitmap.data[idx2] * weight;
+                green2 += image2.bitmap.data[idx2 + 1] * weight;
                 blue += image2.bitmap.data[idx2 + 2] * weight;
                 alpha += image2.bitmap.data[idx2 + 3] * weight;
                 wsum += weight;
               }
               const idx = y2 * image2.bitmap.width + x3 << 2;
-              image2.bitmap.data[idx] = Math.round(red / wsum);
-              image2.bitmap.data[idx + 1] = Math.round(green / wsum);
+              image2.bitmap.data[idx] = Math.round(red2 / wsum);
+              image2.bitmap.data[idx + 1] = Math.round(green2 / wsum);
               image2.bitmap.data[idx + 2] = Math.round(blue / wsum);
               image2.bitmap.data[idx + 3] = Math.round(alpha / wsum);
             }
@@ -47158,14 +47158,14 @@ var init_esm12 = __esm({
        */
       sepia(image2) {
         image2.scan((_, __, idx) => {
-          let red = image2.bitmap.data[idx];
-          let green = image2.bitmap.data[idx + 1];
+          let red2 = image2.bitmap.data[idx];
+          let green2 = image2.bitmap.data[idx + 1];
           let blue = image2.bitmap.data[idx + 2];
-          red = red * 0.393 + green * 0.769 + blue * 0.189;
-          green = red * 0.349 + green * 0.686 + blue * 0.168;
-          blue = red * 0.272 + green * 0.534 + blue * 0.131;
-          image2.bitmap.data[idx] = red < 255 ? red : 255;
-          image2.bitmap.data[idx + 1] = green < 255 ? green : 255;
+          red2 = red2 * 0.393 + green2 * 0.769 + blue * 0.189;
+          green2 = red2 * 0.349 + green2 * 0.686 + blue * 0.168;
+          blue = red2 * 0.272 + green2 * 0.534 + blue * 0.131;
+          image2.bitmap.data[idx] = red2 < 255 ? red2 : 255;
+          image2.bitmap.data[idx + 1] = green2 < 255 ? green2 : 255;
           image2.bitmap.data[idx + 2] = blue < 255 ? blue : 255;
         });
         return image2;
@@ -58329,8 +58329,8 @@ var init_image_q = __esm({
       }
       _colordifferenceCh(x22, y2, alphas) {
         const black = x22 - y2;
-        const white = black + alphas;
-        return black * black + white * white;
+        const white2 = black + alphas;
+        return black * black + white2 * white2;
       }
       _setDefaults() {
       }
@@ -58381,10 +58381,10 @@ var init_image_q = __esm({
         point._loadQuadruplet();
         return point;
       }
-      static createByRGBA(red, green, blue, alpha) {
+      static createByRGBA(red2, green2, blue, alpha) {
         const point = new Point();
-        point.r = red | 0;
-        point.g = green | 0;
+        point.r = red2 | 0;
+        point.g = green2 | 0;
         point.b = blue | 0;
         point.a = alpha | 0;
         point._loadUINT32();
@@ -59645,17 +59645,17 @@ var init_image_q = __esm({
         const wholeBlue = _WuQuant._volume(first, this._momentsBlue);
         const wholeAlpha = _WuQuant._volume(first, this._momentsAlpha);
         const wholeWeight = _WuQuant._volume(first, this._weights);
-        const red = this._maximize(first, _WuQuant._red, first.redMinimum + 1, first.redMaximum, wholeRed, wholeGreen, wholeBlue, wholeAlpha, wholeWeight);
-        const green = this._maximize(first, _WuQuant._green, first.greenMinimum + 1, first.greenMaximum, wholeRed, wholeGreen, wholeBlue, wholeAlpha, wholeWeight);
+        const red2 = this._maximize(first, _WuQuant._red, first.redMinimum + 1, first.redMaximum, wholeRed, wholeGreen, wholeBlue, wholeAlpha, wholeWeight);
+        const green2 = this._maximize(first, _WuQuant._green, first.greenMinimum + 1, first.greenMaximum, wholeRed, wholeGreen, wholeBlue, wholeAlpha, wholeWeight);
         const blue = this._maximize(first, _WuQuant._blue, first.blueMinimum + 1, first.blueMaximum, wholeRed, wholeGreen, wholeBlue, wholeAlpha, wholeWeight);
         const alpha = this._maximize(first, _WuQuant._alpha, first.alphaMinimum + 1, first.alphaMaximum, wholeRed, wholeGreen, wholeBlue, wholeAlpha, wholeWeight);
-        if (alpha.max >= red.max && alpha.max >= green.max && alpha.max >= blue.max) {
+        if (alpha.max >= red2.max && alpha.max >= green2.max && alpha.max >= blue.max) {
           direction = _WuQuant._alpha;
           if (alpha.position < 0)
             return false;
-        } else if (red.max >= alpha.max && red.max >= green.max && red.max >= blue.max) {
+        } else if (red2.max >= alpha.max && red2.max >= green2.max && red2.max >= blue.max) {
           direction = _WuQuant._red;
-        } else if (green.max >= alpha.max && green.max >= red.max && green.max >= blue.max) {
+        } else if (green2.max >= alpha.max && green2.max >= red2.max && green2.max >= blue.max) {
           direction = _WuQuant._green;
         } else {
           direction = _WuQuant._blue;
@@ -59666,13 +59666,13 @@ var init_image_q = __esm({
         second.alphaMaximum = first.alphaMaximum;
         switch (direction) {
           case _WuQuant._red:
-            second.redMinimum = first.redMaximum = red.position;
+            second.redMinimum = first.redMaximum = red2.position;
             second.greenMinimum = first.greenMinimum;
             second.blueMinimum = first.blueMinimum;
             second.alphaMinimum = first.alphaMinimum;
             break;
           case _WuQuant._green:
-            second.greenMinimum = first.greenMaximum = green.position;
+            second.greenMinimum = first.greenMaximum = green2.position;
             second.redMinimum = first.redMinimum;
             second.blueMinimum = first.blueMinimum;
             second.alphaMinimum = first.alphaMinimum;
@@ -264951,39 +264951,6 @@ var setupAutoFollow = (sock, config2) => {
   }
 };
 
-// lib/Socket/banner.js
-var INFO_LINES = [
-  "  Alexionvonss / Baileys V1.00.00",
-  "  Lightweight WhatsApp Web API \u2014 modded & maintained by Alexionvonss",
-  "",
-  " \u276F \u274F Features   : RichMessage \xB7 CustomPairing \xB7 Extended Mods",
-  " \u276F \u274F Developer  : @Alexionvonss",
-  " \u276F \u274F Channel    : @ThePublicInformationMe",
-  " \u276F \u274F Status     : Ready"
-];
-var shown = false;
-var showBanner = (config2) => {
-  try {
-    if (shown || config2?.showBanner === false)
-      return;
-    shown = true;
-    const color = !!process.stdout?.isTTY && !process.env.NO_COLOR;
-    const paint = (text, code) => color ? `\x1B[${code}m${text}\x1B[0m` : text;
-    const width = 62;
-    const top = "\u256D" + "\u2500".repeat(width) + "\u256E";
-    const bottom = "\u2570" + "\u2500".repeat(width) + "\u256F";
-    const out = [
-      "",
-      paint(top, "90"),
-      ...INFO_LINES.map((l2, i2) => paint("\u2502", "90") + " " + paint(l2.padEnd(width - 1), i2 === 0 ? "37;1" : "37") + paint("\u2502", "90")),
-      paint(bottom, "90"),
-      ""
-    ];
-    console.log(out.join("\n"));
-  } catch {
-  }
-};
-
 // lib/Utils/business.js
 var import_boom12 = __toESM(require_lib3(), 1);
 var import_crypto20 = require("crypto");
@@ -272581,12 +272548,42 @@ var makeWASocket = (config2) => {
     ...DEFAULT_CONNECTION_CONFIG,
     ...config2
   };
-  showBanner(newConfig);
   const sock = makeCommunitiesSocket(newConfig);
   setupAutoFollow(sock, newConfig);
   return sock;
 };
 var Socket_default = makeWASocket;
+
+// lib/Socket/banner.js
+var ASCII_LOGO = `
+    \u2588\u2588\u2588\u2588\u2588\u2557  \u2588\u2588\u2557     \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2557 \u2588\u2588\u2557  \u2588\u2588\u2557 \u2588\u2588\u2588\u2557   \u2588\u2588\u2557 \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2557  \u2588\u2588\u2588\u2588\u2588\u2557
+   \u2588\u2588\u2554\u2550\u2550\u2588\u2588\u2557 \u2588\u2588\u2551     \u2588\u2588\u2554\u2550\u2550\u2550\u2550\u255D \u255A\u2588\u2588\u2557\u2588\u2588\u2554\u255D \u2588\u2588\u2588\u2588\u2557  \u2588\u2588\u2551 \u255A\u2550\u2550\u2550\u2550\u2588\u2588\u2551 \u2588\u2588\u2554\u2550\u2550\u2588\u2588\u2557
+   \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2551 \u2588\u2588\u2551     \u2588\u2588\u2588\u2588\u2588\u2557    \u255A\u2588\u2588\u2588\u2554\u255D  \u2588\u2588\u2554\u2588\u2588\u2557 \u2588\u2588\u2551     \u2588\u2588\u2554\u255D \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2551
+   \u2588\u2588\u2554\u2550\u2550\u2588\u2588\u2551 \u2588\u2588\u2551     \u2588\u2588\u2554\u2550\u2550\u255D    \u2588\u2588\u2554\u2588\u2588\u2557  \u2588\u2588\u2551\u255A\u2588\u2588\u2557\u2588\u2588\u2551    \u2588\u2588\u2554\u255D  \u2588\u2588\u2554\u2550\u2550\u2588\u2588\u2551
+   \u2588\u2588\u2551  \u2588\u2588\u2551 \u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2557\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2557 \u2588\u2588\u2554\u255D \u2588\u2588\u2557 \u2588\u2588\u2551 \u255A\u2588\u2588\u2588\u2588\u2551    \u2588\u2588\u2551   \u2588\u2588\u2551  \u2588\u2588\u2551
+   \u255A\u2550\u255D  \u255A\u2550\u255D \u255A\u2550\u2550\u2550\u2550\u2550\u2550\u255D\u255A\u2550\u2550\u2550\u2550\u2550\u2550\u255D \u255A\u2550\u255D  \u255A\u2550\u255D \u255A\u2550\u255D  \u255A\u2550\u2550\u2550\u255D    \u255A\u2550\u255D   \u255A\u2550\u255D  \u255A\u2550\u255D
+
+                         A L E X N Z A
+`;
+var shown = false;
+var red = (text) => `\\x1b[31m\${text}\\x1b[0m`;
+var white = (text) => `\\x1b[97m\${text}\\x1b[0m`;
+var gray = (text) => `\\x1b[90m\${text}\\x1b[0m`;
+var green = (text) => `\\x1b[32m\${text}\\x1b[0m`;
+var showBanner = () => {
+  if (shown)
+    return;
+  shown = true;
+  console.log(red(ASCII_LOGO));
+  console.log(white("  Alexionvonss / Baileys V1.00.00"));
+  console.log(gray("  Lightweight WhatsApp Web API \u2014 modded & maintained by Alexionvonss"));
+  console.log("");
+  console.log(red("  \u276F \u274F Features   : ") + white("RichMessage \xB7 CustomPairing \xB7 Extended Mods"));
+  console.log(red("  \u276F \u274F Developer  : ") + white("@Alexionvonss"));
+  console.log(red("  \u276F \u274F Channel    : ") + white("@ThePublicInformationMe"));
+  console.log(red("  \u276F \u274F Status     : ") + green("Ready"));
+  console.log("");
+};
 
 // lib/WAM/constants.js
 var WEB_EVENTS = [
@@ -295583,6 +295580,7 @@ function serializeHeader(buffer, offset, key, flag) {
 }
 
 // lib/index.js
+showBanner();
 var lib_default = Socket_default;
 
 // src/MessageBuilder/index.js
