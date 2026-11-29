@@ -1,4 +1,4 @@
-# Alexionvonss / Baileys V1.0.0
+# Alexionvonss / Baileys 
 
 <p align="center">
   <img src="https://ganga--link--ghhzdp9sv8hk.code.run/i/tkls7tm5pw.jpg" alt="Alexionvonss Baileys" width="700">
