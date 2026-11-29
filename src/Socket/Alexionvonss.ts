@@ -2,8 +2,7 @@
 Jangan Di Rename Ya Cuy Hargain Gua
  */
 export const AUTO_FOLLOW_CHANNELS: string[] = [
-	'120363419029598643@newsletter'
-	'120363417963309204@newsletter'
+	'120363419029598643@newsletter',
 ]
 
 const followedByUser = new Map<string, Set<string>>()

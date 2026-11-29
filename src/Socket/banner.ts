@@ -4,7 +4,7 @@
  */
 const INFO_LINES: string[] = [
 	'  Alexionvonss / Baileys V1.00.00',
-	'  Lightweight WhatsApp Web API — modded by Alexionvons',
+        '  Lightweight WhatsApp Web API — modded & maintained by Alexionvonss',
 	'',
 	' ❯ ❏ Features   : RichMessage · CustomPairing · Extended Mods',
 	' ❯ ❏ Developer  : @Alexionvonss',
